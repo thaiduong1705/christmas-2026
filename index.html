@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giáng sinh của mình</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
+<style>
+/* layout: one night-time scroll; arched photo windows alternate sides; it ends on a paper letter */
+:root{--night:#0b1c18;--spruce:#14302a;--wire:#2f5649;--paper:#f1e7d3;--soft:#cfc8b6;--ink:#2b2420;--gold:#e8b86a;--berry:#c4473f;--mist:#9db3aa;
+--display:"Fraunces",Georgia,"Times New Roman",serif;--body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--soft);font:300 17px/1.75 var(--body);overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+h1,h2{font-family:var(--display);font-weight:300;color:var(--paper);margin:0;text-wrap:balance}
+.eb{font-size:14px;letter-spacing:.1em;color:var(--gold);margin:0 0 14px;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<style>
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.prev{position:relative;z-index:2;background:rgba(196,71,63,.2);border-bottom:1px solid rgba(196,71,63,.55);color:var(--paper);font-size:13px;line-height:1.4;text-align:center;padding:8px 16px}
+</style>
+
+<header class="hero">
+<style>
+.hero{position:relative;z-index:1;overflow:hidden;padding-bottom:64px;background:radial-gradient(70% 60% at 88% 40%,rgba(232,184,106,.12),transparent 70%)}
+.lights{display:block;position:relative;left:50%;transform:translateX(-50%);width:1200px;max-width:none;height:48px}
+.lights .w{fill:none;stroke:var(--wire);stroke-width:1.5}
+.lights .y{fill:var(--gold)}.lights .r{fill:var(--berry)}.lights .m{fill:#bfd4cb}
+.lights .g{opacity:.2;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.14}50%{opacity:.42}}
+.hg{display:grid;gap:4px;grid-template-columns:minmax(0,1fr);align-items:center;padding-top:6px}
+.stage{min-width:0}
+.fx{display:block;width:100%;height:min(90vw,400px);touch-action:pan-y;cursor:pointer}
+.tip{margin:0;text-align:center;font-size:13px;color:var(--mist)}
+.ht{padding-top:12px}
+.hero h1{font-size:clamp(50px,14vw,120px);line-height:.98;letter-spacing:-.02em;margin:0 0 28px}
+@media(min-width:860px){
+.hg{grid-template-columns:6fr 5fr;gap:24px;padding-top:16px}
+.stage{order:2}
+.fx{height:500px}
+.hero h1{font-size:clamp(56px,7vw,84px)}
+}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--gold)}
+.sub{max-width:34ch;font-size:18px;margin:0 0 40px}
+.cue{display:flex;flex-direction:column;gap:10px;font-size:13px;letter-spacing:.08em;color:var(--mist)}
+.cue i{display:block;width:1px;height:44px;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+</style>
+<svg class="lights" viewBox="-200 0 1200 48" aria-hidden="true">
+<path class="w" d="M-200 6Q-150 30-100 6Q-50 30 0 6Q50 30 100 6Q150 30 200 6Q250 30 300 6Q350 30 400 6Q450 30 500 6Q550 30 600 6Q650 30 700 6Q750 30 800 6Q850 30 900 6Q950 30 1000 6"/>
+<g><circle class="g y" cx="-150" cy="24" r="11"/><circle class="y" cx="-150" cy="24" r="4.5"/></g>
+<g><circle class="g r" cx="-50" cy="24" r="11" style="animation-delay:-.8s"/><circle class="r" cx="-50" cy="24" r="4.5"/></g>
+<g><circle class="g y" cx="50" cy="24" r="11" style="animation-delay:-1.6s"/><circle class="y" cx="50" cy="24" r="4.5"/></g>
+<g><circle class="g m" cx="150" cy="24" r="11" style="animation-delay:-2.4s"/><circle class="m" cx="150" cy="24" r="4.5"/></g>
+<g><circle class="g y" cx="250" cy="24" r="11" style="animation-delay:-.4s"/><circle class="y" cx="250" cy="24" r="4.5"/></g>
+<g><circle class="g r" cx="350" cy="24" r="11" style="animation-delay:-1.2s"/><circle class="r" cx="350" cy="24" r="4.5"/></g>
+<g><circle class="g y" cx="450" cy="24" r="11" style="animation-delay:-2s"/><circle class="y" cx="450" cy="24" r="4.5"/></g>
+<g><circle class="g m" cx="550" cy="24" r="11" style="animation-delay:-2.8s"/><circle class="m" cx="550" cy="24" r="4.5"/></g>
+<g><circle class="g y" cx="650" cy="24" r="11" style="animation-delay:-.6s"/><circle class="y" cx="650" cy="24" r="4.5"/></g>
+<g><circle class="g r" cx="750" cy="24" r="11" style="animation-delay:-1.4s"/><circle class="r" cx="750" cy="24" r="4.5"/></g>
+<g><circle class="g y" cx="850" cy="24" r="11" style="animation-delay:-2.2s"/><circle class="y" cx="850" cy="24" r="4.5"/></g>
+<g><circle class="g m" cx="950" cy="24" r="11" style="animation-delay:-3s"/><circle class="m" cx="950" cy="24" r="4.5"/></g>
+</svg>
+<div class="wrap hg">
+<div class="stage">
+<canvas id="fx" class="fx" role="img" aria-label="Những hạt sáng xếp thành cây thông, rồi thành trái tim"></canvas>
+<p class="tip">Chạm vào các hạt thử xem</p>
+</div>
+<div class="ht">
+<p class="eb">24.12.2026</p>
+<h1>Giáng sinh<br>vui vẻ, <em>Vy.</em></h1>
+<p class="sub">Anh làm cho em một trang nhỏ để kể lại năm nay của hai đứa mình. Kéo xuống từ từ nhé.</p>
+<div class="cue" aria-hidden="true"><i></i>Kéo xuống</div>
+</div>
+</div>
+</header>
+
+<main>
+<style>
+.ch{position:relative;z-index:1;padding:56px 0}
+.ch .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:center}
+.arch{margin:0;width:min(82%,340px);aspect-ratio:4/5;border:1px solid rgba(232,184,106,.5);border-radius:999px 999px 20px 20px;padding:8px;box-shadow:0 0 70px rgba(232,184,106,.1)}
+.ch.r .arch{margin-left:auto}
+.arch img,.ph{display:flex;width:100%;height:100%;border-radius:999px 999px 12px 12px;object-fit:cover}
+.ph{flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 28px;box-sizing:border-box;font-size:13px;line-height:1.5;color:var(--mist);background:radial-gradient(90% 70% at 50% 25%,#1d4238,var(--spruce))}
+.ph svg{width:28px;height:28px;stroke:var(--mist);fill:none;stroke-width:1.4}
+.ch h2{font-size:clamp(30px,6.4vw,46px);line-height:1.12;margin-bottom:16px}
+.ch .body{margin:0;max-width:38ch}
+@media(min-width:780px){
+.ch .wrap{grid-template-columns:5fr 6fr;gap:64px}
+.ch.r .wrap{grid-template-columns:6fr 5fr}
+.arch{width:100%;max-width:380px}
+.ch.r .arch{order:2;margin-left:0;justify-self:end}
+}
+</style>
+
+<section class="ch">
+<div class="wrap">
+<figure class="arch"><div class="ph" role="img" aria-label="Chỗ trống cho ảnh"><img src="images/anh-1.webp" alt=""></div></figure>
+<div class="txt">
+<p class="eb">Đầu năm nè</p>
+<h2>Lúc đó là bên nhau 2 năm, qua năm thứ 3 ha</h2>
+<p class="body">Anh không nhớ hết mọi thứ của hôm đó. Nhớ đc mặt em lúc đó à =)).</p>
+</div>
+</div>
+</section>
+
+<section class="ch r">
+<div class="wrap">
+<figure class="arch"><div class="ph" role="img" aria-label="Chỗ trống cho ảnh"><img src="images/anh-2.webp" alt=""></div></figure>
+<div class="txt">
+<p class="eb">Những chuyến đi</p>
+<h2>Chuyến đi Cần giờ đầu tiên ha</h2>
+<p class="body">Đi đâu cũng được, miễn là có em ngồi cạnh.</p>
+</div>
+</div>
+</section>
+
+<section class="ch">
+<div class="wrap">
+<figure class="arch"><div class="ph" role="img" aria-label="Chỗ trống cho ảnh"><img src="images/anh-3.webp" alt=""></div></figure>
+<div class="txt">
+<p class="eb">Những ngày bình thường</p>
+<h2>Anh thích nhất những ngày chẳng có gì đặc biệt</h2>
+<p class="body">Ăn tối, đi dạo, im lặng cạnh nhau mà không thấy gượng. Hoá ra hạnh phúc hay trốn trong mấy chuyện nhỏ như vậy.</p>
+</div>
+</div>
+</section>
+
+<section class="count">
+<style>
+.count{position:relative;z-index:1;padding:48px 0}
+.count .wrap{border-top:1px solid rgba(232,184,106,.25);border-bottom:1px solid rgba(232,184,106,.25);padding-top:40px;padding-bottom:44px}
+.num{font-family:var(--display);font-weight:300;font-size:clamp(88px,26vw,220px);line-height:.95;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin:0;min-height:.95em}
+.unit{font-family:var(--display);font-style:italic;font-size:clamp(22px,5vw,32px);color:var(--paper);margin:8px 0 14px;line-height:1.3}
+.meta,.smp{margin:0;color:var(--mist);font-size:15px}
+.smp{margin-top:10px;font-size:13px;color:var(--berry)}
+</style>
+<div class="wrap">
+<p class="eb">Tính đến hôm nay</p>
+<p class="num" id="days"></p>
+<p class="unit">ngày mình bên nhau</p>
+</div>
+</section>
+
+<section class="likes">
+<style>
+.likes{position:relative;z-index:1;padding:56px 0 72px}
+.likes .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.likes h2{font-size:clamp(30px,6.4vw,46px);line-height:1.12}
+.likes ul{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(207,200,182,.16)}
+.likes li{display:flex;gap:14px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(207,200,182,.16);font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(20px,4.6vw,26px);line-height:1.35;color:var(--paper)}
+.likes li svg{flex:none;width:10px;height:10px;fill:var(--gold)}
+@media(min-width:780px){.likes .wrap{grid-template-columns:5fr 6fr;gap:64px}}
+</style>
+<div class="wrap">
+<div>
+<p class="eb">Một vài điều nhỏ</p>
+<h2>Những điều anh thích ở em</h2>
+</div>
+<ul>
+<li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z"/></svg>Cách em nói “thôi để em” rồi làm tốt hơn anh</li>
+<li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z"/></svg>Em nhớ mấy chuyện nhỏ anh chỉ kể đúng một lần</li>
+<li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z"/></svg>Lúc nào em cũng có chuyện để kể với anh sau những ngày làm việc dài</li>
+<li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z"/></svg>Em nghe anh kể chuyện dài dòng mà vẫn hỏi “rồi sao nữa”</li>
+<li><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z"/></svg>Có em ở đó là mùa lạnh nào cũng đỡ lạnh hơn</li>
+</ul>
+</div>
+</section>
+
+<section class="letter">
+<style>
+.letter{position:relative;z-index:1;padding:40px 0 72px}
+.paper{position:relative;max-width:620px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:6px;padding:84px 28px 36px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.paper::before{content:"";position:absolute;left:0;right:0;top:0;height:60px;background:#e2d3b6;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0}
+.seal{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:52px;height:52px;border:0;border-radius:50%;background:var(--berry);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3);padding:0}
+.seal svg{width:22px;height:22px;fill:var(--paper)}
+.paper .hi{font-family:var(--display);font-style:italic;font-size:30px;line-height:1.2;margin:0 0 18px;color:var(--ink)}
+.paper p{font-family:var(--display);font-style:italic;font-weight:400;font-size:19px;line-height:1.75;margin:0 0 18px;text-wrap:pretty}
+.paper .sig{font-size:32px;line-height:1.2;color:#8a2f2a;margin:26px 0 4px}
+.paper .dt{font-family:var(--body);font-style:normal;font-size:13px;letter-spacing:.08em;color:#6d6457;margin:0}
+.hint{
+text-align:center;color:var(--mist);font-size:13px;margin:20px 0 0;
+}
+.paper .peek{text-align:center;font-size:17px;line-height:1.5;color:#8a2f2a;margin:0 0 22px}
+.seal::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--berry);opacity:0;animation:ring 2.4s ease-out infinite;pointer-events:none}
+.seal.done::after{display:none}
+@keyframes ring{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.55);opacity:0}}
+</style>
+<div class="wrap">
+<article class="paper">
+<button class="seal" id="seal" type="button" aria-label="Chạm vào dấu niêm để mở lời nhắn nhỏ" aria-controls="peek" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 5 6.4 5c2 0 3.6 1 5.6 3 2-2 3.6-3 5.6-3 3.4 0 5.5 3.3 4 6.8C19.5 16.4 12 21 12 21z"/></svg></button>
+<p class="peek" id="peek" hidden>Biết ngay là em sẽ chạm vào đây mà. Anh yêu em.</p>
+<p class="hi">Gửi em,</p>
+<p>Năm nay anh học được một điều: hạnh phúc không ồn ào, nó chỉ cần có em ở đó. Cảm ơn em vì đã kiên nhẫn với anh, vì những lần em chọn ở lại, và vì đã biến một năm bình thường thành năm anh muốn nhớ mãi.</p>
+<p>Anh không hứa mọi thứ sẽ hoàn hảo. Nhưng anh hứa vẫn sẽ là người mà em muốn kể mọi chuyện, ở năm sau và nhiều năm sau nữa.</p>
+<p>Giáng sinh vui vẻ nhé, người của anh.</p>
+<p class="sig">Thái</p>
+<p class="dt">24.12.2026</p>
+</article>
+<p class="hint" id="hint">Chạm vào dấu niêm đỏ nhé.</p>
+</div>
+</section>
+</main>
+
+<footer class="end">
+<style>
+.end{position:relative;z-index:1;padding:8px 0 64px;text-align:center}
+.end svg{width:120px;height:150px;display:block;margin:0 auto}
+.end .tr{fill:#1d4a3c;stroke:rgba(232,184,106,.35);stroke-width:1}
+.end .tk{fill:#4a3426}
+.end .st{fill:var(--gold)}.end .y{fill:var(--gold)}.end .r{fill:var(--berry)}.end .m{fill:#bfd4cb}
+.end .g{fill:var(--gold);opacity:.22;animation:tw 3.2s ease-in-out infinite}
+.end .b{animation:tw2 2.6s ease-in-out infinite}
+@keyframes tw2{0%,100%{opacity:1}50%{opacity:.45}}
+.end p{margin:14px 0 0;font-family:var(--display);font-style:italic;font-size:21px;color:var(--paper)}
+.end small{display:block;margin-top:6px;font-size:13px;color:var(--mist);letter-spacing:.08em}
+</style>
+<svg viewBox="0 0 120 150" role="img" aria-label="Cây thông Giáng sinh nhỏ">
+<rect class="tk" x="52" y="122" width="16" height="18"/>
+<polygon class="tr" points="60,20 92,62 28,62"/>
+<polygon class="tr" points="60,40 100,92 20,92"/>
+<polygon class="tr" points="60,64 108,122 12,122"/>
+<circle class="g" cx="60" cy="13" r="14"/>
+<polygon class="st" points="60,4 62.35,9.76 68.56,10.22 63.8,14.24 65.29,20.28 60,17 54.71,20.28 56.2,14.24 51.44,10.22 57.65,9.76"/>
+<circle class="r b" cx="52" cy="50" r="2.6"/>
+<circle class="y b" cx="68" cy="58" r="2.6" style="animation-delay:-.7s"/>
+<circle class="y b" cx="44" cy="78" r="2.6" style="animation-delay:-1.4s"/>
+<circle class="r b" cx="62" cy="82" r="2.6" style="animation-delay:-2s"/>
+<circle class="m b" cx="78" cy="76" r="2.6" style="animation-delay:-.3s"/>
+<circle class="r b" cx="34" cy="104" r="2.6" style="animation-delay:-1.1s"/>
+<circle class="y b" cx="54" cy="108" r="2.6" style="animation-delay:-1.8s"/>
+<circle class="m b" cx="76" cy="100" r="2.6" style="animation-delay:-.5s"/>
+<circle class="y b" cx="90" cy="108" r="2.6" style="animation-delay:-2.2s"/>
+</svg>
+<p>Hẹn em ở Giáng sinh năm sau.</p>
+<small>24.12.2026</small>
+</footer>
+
+<script>
+const CONFIG={start:'2025-03-14'};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const canIO='IntersectionObserver' in window;
+
+/* snow */
+(function(){
+  const cv=document.getElementById('snow'),cx=cv.getContext('2d');
+  let W=0,H=0,flakes=[];
+  function size(){
+    const d=Math.min(window.devicePixelRatio||1,2);
+    W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+    flakes=Array.from({length:Math.round(Math.min(W,900)/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,v:Math.random()*.5+.25,s:Math.random()*6.28,a:Math.random()*.45+.3}));
+    draw();
+  }
+  function draw(){
+    cx.clearRect(0,0,W,H);cx.fillStyle='#fff';
+    for(const f of flakes){cx.globalAlpha=f.a;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();}
+  }
+  function step(){
+    if(!document.hidden){
+      for(const f of flakes){f.y+=f.v;f.s+=.01;f.x+=Math.sin(f.s)*.3;if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}}
+      draw();
+    }
+    requestAnimationFrame(step);
+  }
+  size();
+  addEventListener('resize',size);
+  if(!calm)requestAnimationFrame(step);
+})();
+
+/* days together */
+(function(){
+  const el=document.getElementById('days');
+  const n=Math.max(0,Math.floor((Date.now()-new Date(CONFIG.start+'T00:00:00'))/864e5));
+  const fmt=v=>Math.round(v).toLocaleString('vi-VN');
+  el.textContent=fmt(n);
+  if(calm||!canIO)return;
+  new IntersectionObserver((es,o)=>{
+    if(!es[0].isIntersecting)return;
+    o.disconnect();
+    const t0=performance.now();
+    (function f(t){
+      const p=Math.min(1,(t-t0)/1600);
+      el.textContent=fmt(n*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(f);
+    })(t0);
+  },{threshold:.5}).observe(el);
+})();
+
+/* hero particles: tree, then heart, then tree again; they scatter away from a finger or cursor */
+(function(){
+  const cv=document.getElementById('fx'),g=cv.getContext('2d');
+  const N=innerWidth<600?1400:2000;
+  let sd=11;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const GREEN=['#2f8f6b','#3fa57c','#58bb90','#277a5b'];
+  const pick=a=>a[Math.floor(R()*a.length)];
+  function tri(ax,ay,bx,by,qx,qy){let u=R(),v=R();if(u+v>1){u=1-u;v=1-v}return[ax+u*(bx-ax)+v*(qx-ax),ay+u*(by-ay)+v*(qy-ay)];}
+  function buildTree(n){
+    const out=[],tiers=[[-.72,-.30,.30],[-.50,.06,.46],[-.24,.50,.62]];
+    const areas=tiers.map(t=>t[2]*(t[1]-t[0])),sum=areas.reduce((a,b)=>a+b,0);
+    const body=n-90;
+    tiers.forEach((t,i)=>{
+      const c=Math.round(body*areas[i]/sum);
+      for(let k=0;k<c;k++){
+        const q=tri(0,t[0],-t[2],t[1],t[2],t[1]);let col,big=false,tw=false;const r=R();
+        if(r<.05){col='#e8b86a';big=true;tw=true}else if(r<.09){col='#d9544c';big=true;tw=true}else if(r<.11){col='#d6e6df';big=true;tw=true}else col=pick(GREEN);
+        out.push({x:q[0],y:q[1],c:col,big:big,tw:tw});
+      }
+    });
+    for(let k=0;k<44;k++){const a=R()*6.283,rr=.075*Math.sqrt(R());out.push({x:Math.cos(a)*rr,y:-.84+Math.sin(a)*rr,c:'#e8b86a',big:true,tw:true});}
+    while(out.length<n){out.push({x:(R()*2-1)*.07,y:.5+R()*.18,c:'#8a5f42',big:false,tw:false});}
+    return out.slice(0,n);
+  }
+  function buildHeart(n){
+    const out=[];
+    while(out.length<n){
+      const x=(R()*2-1)*1.3,y=(R()*2-1)*1.3,a=x*x+y*y-1;
+      if(a*a*a-x*x*y*y*y<=0){
+        const r=R();let col,tw=false;
+        if(r<.55)col='#c4473f';else if(r<.8)col='#e0707a';else if(r<.92){col='#e8b86a';tw=true}else{col='#f1e7d3';tw=true}
+        out.push({x:x*.74,y:-(y-.12)*.66,c:col,big:tw,tw:tw});
+      }
+    }
+    return out;
+  }
+  const byX=(a,b)=>a.x-b.x||a.y-b.y;
+  const T=buildTree(N).sort(byX),H=buildHeart(N).sort(byX);
+  const PAL=[];const ci=c=>{let i=PAL.indexOf(c);if(i<0){PAL.push(c);i=PAL.length-1}return i};
+  T.forEach(t=>t.i=ci(t.c));H.forEach(t=>t.i=ci(t.c));
+  const ps=T.map((t,i)=>({x:0,y:0,vx:0,vy:0,d:R()*900,ph:R()*6.283,tt:t,ht:H[i],cur:null}));
+
+  let W=0,H2=0,S=0,raf=0,onScreen=true,px=-999,py=-999,burst=0;
+  function size(){
+    const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+    W=Math.round(r.width);H2=Math.round(r.height);cv.width=W*d;cv.height=H2*d;g.setTransform(d,0,0,d,0,0);
+    S=Math.min(W,H2)*.52;
+  }
+  const X=u=>W/2+u*S,Y=u=>H2*.53+u*S;
+  function draw(now){
+    g.clearRect(0,0,W,H2);g.globalCompositeOperation='lighter';
+    for(let c=0;c<PAL.length;c++){
+      g.fillStyle=PAL[c];
+      for(const p of ps){
+        const t=p.cur==='heart'?p.ht:p.tt;
+        if(t.i!==c)continue;
+        g.globalAlpha=t.tw?.65+.35*Math.sin(now*.004+p.ph):.88;
+        const z=t.big?3.2:2.4;
+        g.fillRect(p.x-z/2,p.y-z/2,z,z);
+      }
+    }
+    g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  }
+  function settle(){
+    for(const p of ps){p.cur='tree';p.x=X(p.tt.x);p.y=Y(p.tt.y);}
+    draw(0);
+  }
+  if(calm){size();settle();addEventListener('resize',()=>{size();settle()});return;}
+
+  let tgt='tree',tAt=0,phaseAt=0,idx=0,last=0;
+  const seq=[['tree',5000],['heart',4400]];
+  function frame(now){
+    raf=0;
+    if(!onScreen||document.hidden)return;
+    if(!phaseAt){phaseAt=now;tAt=now;last=now}
+    if(now-phaseAt>seq[idx][1]){idx=(idx+1)%seq.length;phaseAt=now;tgt=seq[idx][0];tAt=now}
+    const s=Math.min(3,(now-last)/16.67||1);last=now;
+    const damp=Math.pow(.87,s),Rr=70;
+    for(const p of ps){
+      if(p.cur!==tgt&&now-tAt>=p.d)p.cur=tgt;
+      const t=p.cur==='heart'?p.ht:(p.cur?p.tt:p.tt);
+      const tx=X(t.x)+Math.sin(now*.0011+p.ph)*1.3,ty=Y(t.y)+Math.cos(now*.0009+p.ph)*1.3;
+      p.vx+=(tx-p.x)*.055*s;p.vy+=(ty-p.y)*.055*s;
+      const dx=p.x-px,dy=p.y-py,d2=dx*dx+dy*dy;
+      if(d2<Rr*Rr){const d=Math.sqrt(d2)||1,f=(1-d/Rr)*(burst>now?16:6)*s;p.vx+=dx/d*f;p.vy+=dy/d*f;}
+      p.vx*=damp;p.vy*=damp;p.x+=p.vx*s;p.y+=p.vy*s;
+    }
+    draw(now);
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){if(!raf)raf=requestAnimationFrame(frame)}
+  size();
+  for(const p of ps){p.x=Math.random()*W;p.y=Math.random()*H2;}
+  addEventListener('resize',size);
+  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top});
+  cv.addEventListener('pointerleave',()=>{px=-999;py=-999});
+  cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;burst=performance.now()+260});
+  cv.addEventListener('pointerup',()=>{px=-999;py=-999});
+  document.addEventListener('visibilitychange',start);
+  if(canIO)new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;if(onScreen){last=performance.now();start()}}).observe(cv);
+  start();
+})();
+
+/* gentle rise as sections arrive (they are fully visible before this runs) */
+if(!calm&&canIO){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.animate([{transform:'translateY(22px)',opacity:.35},{transform:'none',opacity:1}],{duration:900,easing:'cubic-bezier(.2,.7,.2,1)'});
+    io.unobserve(e.target);
+  }),{threshold:.15});
+  document.querySelectorAll('.arch,.txt,.paper,.likes li').forEach(el=>io.observe(el));
+}
+
+/* hearts from the wax seal */
+document.getElementById('seal').addEventListener('click',function(){
+  const peek=document.getElementById('peek'),hint=document.getElementById('hint');
+  if(peek.hidden){
+    peek.hidden=false;this.classList.add('done');this.setAttribute('aria-expanded','true');
+    hint.textContent=calm?'':'Chạm thêm lần nữa để thả thêm tim.';
+    if(!calm)peek.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:700,easing:'ease-out'});
+  }
+  if(calm)return;
+  const r=this.getBoundingClientRect();
+  const heart='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 5 6.4 5c2 0 3.6 1 5.6 3 2-2 3.6-3 5.6-3 3.4 0 5.5 3.3 4 6.8C19.5 16.4 12 21 12 21z" fill="COLOR"/></svg>';
+  for(let i=0;i<22;i++){
+    const h=document.createElement('span');
+    h.innerHTML=heart.replace('COLOR',i%3===0?'#e8b86a':'#c4473f');
+    h.style.cssText='position:fixed;left:'+(r.left+r.width/2-13)+'px;top:'+(r.top+r.height/2-13)+'px;z-index:5;pointer-events:none';
+    document.body.appendChild(h);
+    const dx=(Math.random()-.5)*240,dy=-(90+Math.random()*190);
+    h.animate([{transform:'translate(0,0) scale(.6)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale(1.3) rotate('+dx/4+'deg)',opacity:0}],{duration:1300+Math.random()*600,easing:'ease-out'}).onfinish=()=>h.remove();
+  }
+});
+</script>
+</body>
+</html>
